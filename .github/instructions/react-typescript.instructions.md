@@ -125,6 +125,21 @@ src/
 - Keep global CSS limited to genuinely global concerns.
 - Support the application's breakpoints.
 - Prefer semantic HTML and accessible controls over clickable generic elements.
+- Use `sx` for component-local styling, responsive behavior, pseudo-selectors, and conditional styles.
+- Use `styled()` for reusable component styles, semantic variants, or complex styles that benefit from a named component; simple one-off styles can stay in `sx`.
+- Preserve theme behavior in custom styling:
+  - Read colors, typography, spacing, shape, breakpoints, and shadows from `theme`.
+  - When the app supports multiple theme modes, make custom styles work across them rather than assuming a specific palette or background.
+  - Access dynamic theme values through callback-style `sx`, such as `sx={(theme) => ({ ... })}`.
+- Use MUI system props such as `p={2}` or `gap={2}` only on components that support them. In `sx`, use theme-scale values, such as `sx={{ p: 2 }}`, instead of arbitrary pixel values.
+- Prefer responsive breakpoint objects—`{ xs, sm, md, lg, xl }`—over ad hoc media queries.
+- Use top-level arrays in `sx` to compose style fragments when they improve readability, especially for conditional fragments. For responsive values, prefer breakpoint objects over responsive arrays for clarity.
+- Keep selectors scoped to the component and avoid broad descendant selectors or DOM implementation details.
+- Set component variants and common defaults in the shared theme when a style is part of the application's design system, rather than repeating it across components.
+- Preserve MUI's slot and prop conventions when styling built-in components. Extend components rather than replacing their behavior or accessibility with generic DOM elements.
+- Use global CSS only for resets and genuine application-wide concerns; do not use it for ordinary component layout or appearance.
+- Avoid inline `style={{ ... }}` unless binding a genuinely dynamic CSS value that cannot be expressed safely by `sx` or `styled()`.
+- `sx` does not mean every style belongs inline. Extract the style into `styled()` or the theme when it defines a reusable component or design pattern.
 
 ## 8. Routing and application setup
 - Define routes centrally with React Router.
