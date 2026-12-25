@@ -125,6 +125,21 @@ src/
 - Keep global CSS limited to genuinely global concerns.
 - Support the application's breakpoints.
 - Prefer semantic HTML and accessible controls over clickable generic elements.
+- Use `sx` for component-local styling, responsive behavior, pseudo-selectors, and conditional styles.
+- Use `styled()` for reusable, stateful, or semantically named components that are used in multiple places.
+- Preserve theme behavior in custom styling:
+  - Read colors, typography, spacing, shape, breakpoints, and shadows from `theme`.
+  - Support both theme modes rather than assuming a specific palette or background.
+  - Access dynamic theme values through callback-style `sx`, such as `sx={(theme) => ({ ... })}`.
+- Use the existing MUI shorthand and theme scale where available, such as `p={2}`, `gap={2}`, and `sx={{ p: 2 }}`, instead of arbitrary pixel values.
+- Prefer responsive breakpoint objects—`{ xs, sm, md, lg, xl }`—over ad hoc media queries.
+- Use arrays in `sx` only when conditional styles improve readability. For complex reusable variants, prefer `styled()` or theme component overrides.
+- Keep selectors scoped to the component and avoid broad descendant selectors or DOM implementation details.
+- Set component variants and common defaults in the shared theme when a style is part of the application's design system, rather than repeating it across components.
+- Preserve MUI's slot and prop conventions when styling built-in components. Extend components rather than replacing their behavior or accessibility with generic DOM elements.
+- Use global CSS only for resets and genuine application-wide concerns; do not use it for ordinary component layout or appearance.
+- Avoid inline `style={{ ... }}` unless binding a genuinely dynamic CSS value that cannot be expressed safely by `sx` or `styled()`.
+- `sx` does not mean every style belongs inline. Extract the style into `styled()` or the theme when it defines a reusable component or design pattern.
 
 ## 8. Routing and application setup
 - Define routes centrally with React Router.
