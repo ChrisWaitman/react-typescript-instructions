@@ -83,6 +83,7 @@ src/
 
 ## 4. React
 - Use function components and hooks; do not introduce class components.
+- Prefer composition over inheritance; keep components focused and straightforward to test.
 - Use PascalCase for components and component filenames.
 - Follow the repository's export convention; prefer named exports for reusable components.
 - Keep components focused and props explicit.
@@ -116,6 +117,7 @@ src/
 
 ## 7. MUI and styling
 - Use MUI as the default component and styling system.
+- Use Lucide icons from `lucide-react` for new or changed iconography rather than MUI icons; retain MUI for components and styling. Existing projects may keep their current icon convention unless migration is explicitly requested.
 - Reuse the shared MUI theme, palette, typography, spacing, and design tokens.
 - Prefer MUI components and `sx` for component-level styling.
 - Do not add another styling framework without a concrete, agreed reason.
