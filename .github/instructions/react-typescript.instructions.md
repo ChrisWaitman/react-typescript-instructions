@@ -126,14 +126,14 @@ src/
 - Support the application's breakpoints.
 - Prefer semantic HTML and accessible controls over clickable generic elements.
 - Use `sx` for component-local styling, responsive behavior, pseudo-selectors, and conditional styles.
-- Use `styled()` for reusable, stateful, or semantically named components that are used in multiple places.
+- Use `styled()` for reusable component styles, semantic variants, or complex styles that benefit from a named component; simple one-off styles can stay in `sx`.
 - Preserve theme behavior in custom styling:
   - Read colors, typography, spacing, shape, breakpoints, and shadows from `theme`.
-  - Support both theme modes rather than assuming a specific palette or background.
+  - When the app supports multiple theme modes, make custom styles work across them rather than assuming a specific palette or background.
   - Access dynamic theme values through callback-style `sx`, such as `sx={(theme) => ({ ... })}`.
-- Use the existing MUI shorthand and theme scale where available, such as `p={2}`, `gap={2}`, and `sx={{ p: 2 }}`, instead of arbitrary pixel values.
+- Use MUI system props such as `p={2}` or `gap={2}` only on components that support them. In `sx`, use theme-scale values, such as `sx={{ p: 2 }}`, instead of arbitrary pixel values.
 - Prefer responsive breakpoint objects—`{ xs, sm, md, lg, xl }`—over ad hoc media queries.
-- Use arrays in `sx` only when conditional styles improve readability. For complex reusable variants, prefer `styled()` or theme component overrides.
+- Use top-level arrays in `sx` to compose style fragments when they improve readability, especially for conditional fragments. For responsive values, prefer breakpoint objects over responsive arrays for clarity.
 - Keep selectors scoped to the component and avoid broad descendant selectors or DOM implementation details.
 - Set component variants and common defaults in the shared theme when a style is part of the application's design system, rather than repeating it across components.
 - Preserve MUI's slot and prop conventions when styling built-in components. Extend components rather than replacing their behavior or accessibility with generic DOM elements.
